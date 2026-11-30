@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Verify Node 22, 24, and 26 using isolated Docker builds and engine-enforced
+  tarball installation; widen the package Node compatibility declaration.
+- Run lint, tests, compilation, packaging, and actual Homebridge loading in CI
+  across all three Node versions.
+- Document current and historical XL1050 behavior of homebridge-trane-nexia
+  and the functional differences relevant to Homebridge verification.
+
 ## 0.1.0 — 2026-10-20
 
 First public release, following owner-reported stable operation on two Trane

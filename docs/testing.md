@@ -11,6 +11,37 @@ clean tarball install, and the actual Homebridge plugin-loader smoke check. npm
 audit reported zero vulnerabilities, and publication of the exact tarball passed
 a dry run. The dry run did not publish to npm.
 
+## Node LTS verification — November 30, 2026
+
+On branch `chore/node-lts-compatibility`, independent Docker builds passed on:
+
+- Node **22.23.5**, npm **10.9.9**.
+- Node **24.20.0**, npm **11.19.0** (the owner's validated runtime).
+- Node **26.13.1**, npm **11.20.0**.
+
+Each runtime passed lint, source/test type checks, all **52 tests in 12 files**,
+compilation, `npm pack`, a clean tarball install, and loading of that installed
+plugin in actual **Homebridge 2.4.0**. Final runs used
+`npm_config_engine_strict=true`; no engine warnings occurred. No credentials,
+Trane cloud calls, or physical thermostat commands were used.
+
+The source package/lockfile now declare `^22.13.0 || ^24.0.0 || ^26.0.0` and CI
+runs the same three-image matrix. The specific lower bounds of every declared
+range were not individually tested. Builds resolve moving Node 22/26 image tags;
+the exact runtime versions above record this run. Node 24 remains pinned to
+24.20.0 to retain coverage for the owner's environment.
+
+Reproduce a runtime check from the repository root (replace `22` as desired):
+
+```sh
+docker build --build-arg NODE_VERSION=22 -t trane-node-check .
+docker run --rm -e npm_config_engine_strict=true trane-node-check sh -c 'node --version && npm --version && npm run lint && npm test && npm run build && mkdir -p artifacts && npm pack --pack-destination artifacts && node test/package-smoke.mjs'
+```
+
+These compatibility changes are unreleased source changes. Existing v0.1.0
+GitHub release assets have not been replaced. The local generated record is
+`artifacts/node-lts-verification-2026-11-30.json`; it is excluded from Git.
+
 ## Owner-reported live validation
 
 On October 19–20, 2026, the owner reported successful installation and operation

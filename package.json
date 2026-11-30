@@ -14,7 +14,7 @@
     "nexia"
   ],
   "engines": {
-    "node": "^24.0.0",
+    "node": "^22.13.0 || ^24.0.0 || ^26.0.0",
     "homebridge": "^2.4.0"
   },
   "files": [
@@ -27,7 +27,8 @@
     "docs/testing.md",
     "docs/reference/upstream.md",
     "CHANGELOG.md",
-    "docs/publishing.md"
+    "docs/publishing.md",
+    "docs/reference/trane-nexia-comparison.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
