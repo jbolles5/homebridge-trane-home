@@ -14,7 +14,8 @@ No bridge reset or re-pairing is required.
 
 - Download `homebridge-trane-home-0.1.0.tgz` from the
   [GitHub release](https://github.com/jbolles5/homebridge-trane-home/releases/tag/v0.1.0).
-  The npm submission is prepared but has not yet been published.
+  Version 0.1.0 is also available on npm: on Node 24, search Homebridge UI for
+  `homebridge-trane-home` to install it without copying a tarball.
 - Administrator access to your Homebridge UI, and a way to copy a file to the
   Raspberry Pi: SSH/SCP or SFTP. The Pi OS username is separate from the UI login.
 - Your Trane Home account email/password, entered directly in the plugin UI.

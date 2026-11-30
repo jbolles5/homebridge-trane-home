@@ -3,9 +3,11 @@
 Homebridge platform for Trane Home XL1050 thermostats. Connects thermostats on one account using one shared cloud connection and one
 HomeKit thermostat accessory per zone. It does not require Home Assistant.
 
-Target environment: **Homebridge 2.4.x and Node.js 24**, including Homebridge OS on
+Source compatibility: **Homebridge 2.4.x and Node.js 22, 24, or 26**, including Homebridge OS on
 Raspberry Pi. The package contains JavaScript only and no production npm
 dependencies. No compiling or Docker is needed on the Raspberry Pi.
+The published **0.1.0** package declares **Node 24 only**; the wider Node range
+is verified on this branch and will require a new npm release.
 
 Version **0.1.0** is the first public source release. The owner reports successful
 operation and continued stability with **two XL1050 thermostats, one zone each,
@@ -20,9 +22,9 @@ Follow [Homebridge OS installation](docs/installation.md) to install the tarball
 configure a child bridge, and pair it in Apple Home. **Start with `readOnly: true`**
 to verify discovery before enabling control.
 
-The npm package is prepared for submission; **npm publication is pending**.
-Once published, search the Homebridge UI for `homebridge-trane-home`. Until then,
-use the GitHub release tarball. This project is independent of Trane and Apple
+Version **0.1.0 is published on [npm](https://www.npmjs.com/package/homebridge-trane-home)**.
+On Node 24, search the Homebridge UI for `homebridge-trane-home` and install it,
+or use the GitHub release tarball. This project is independent of Trane and Apple
 and is not a Homebridge Verified plugin.
 
 Upgrading from the beta preserves accessory and service identities. The four
@@ -127,10 +129,22 @@ docker build -t trane-homebridge-dev .
 docker run --rm trane-homebridge-dev npm test
 ```
 
+CI verifies Node 22, 24.20.0, and 26 in separate Docker builds, including a
+clean tarball install with npm engine enforcement and actual Homebridge loading.
+Use `docker build --build-arg NODE_VERSION=22 -t trane-homebridge-dev .` to
+select another runtime; the development default remains Node 24.20.0.
+
 Create the `artifacts` directory before packing. The dev compose service uses a
 named dependency volume. CI uses the Dockerfile and lockfile for clean builds.
 See [testing](docs/testing.md), the [changelog](CHANGELOG.md), and the
 [npm release procedure](docs/publishing.md).
+
+## Homebridge verification preparation
+
+The [comparison with homebridge-trane-nexia](docs/reference/trane-nexia-comparison.md)
+records current and historical XL1050 parsing behavior and the additional
+controls exposed here. Current competitor XL1050 support is advertised but not
+listed as physically tested in its README.
 
 ## Support
 

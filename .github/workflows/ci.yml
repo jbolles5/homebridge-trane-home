@@ -2,11 +2,19 @@ name: Plugin checks
 on: [push, pull_request]
 jobs:
   test:
+    name: Node ${{ matrix.node }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24.20.0", "26"]
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t trane-homebridge-dev .
+      - run: docker build --build-arg NODE_VERSION=${{ matrix.node }} -t trane-homebridge-dev .
       - run: docker run --rm trane-homebridge-dev npm run lint
       - run: docker run --rm trane-homebridge-dev npm test
       - run: docker run --rm trane-homebridge-dev npm run build
-      - run: docker run --rm trane-homebridge-dev npm pack --dry-run
+      - name: Package and load in Homebridge with engine enforcement
+        run: >-
+          docker run --rm -e npm_config_engine_strict=true trane-homebridge-dev
+          sh -c 'mkdir -p artifacts && npm pack --pack-destination artifacts && node test/package-smoke.mjs'
